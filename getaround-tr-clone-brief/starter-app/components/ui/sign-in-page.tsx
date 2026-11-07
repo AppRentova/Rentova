@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
-import { supabase } from "../../lib/supabase";
+import { siteUrl, supabase } from "../../lib/supabase";
 
 export function LoginPage() {
   const router = useRouter();
@@ -15,7 +15,7 @@ export function LoginPage() {
   const google = async () => {
     setOauthError("");
     if (!supabase) { setOauthError("Authentication is not configured. Add the Supabase environment variables first."); return; }
-    const { error } = await supabase.auth.signInWithOAuth({ provider: "google", options: { redirectTo: `${window.location.origin}/auth/callback?next=/profile` } });
+    const { error } = await supabase.auth.signInWithOAuth({ provider: "google", options: { redirectTo: `${siteUrl || window.location.origin}/auth/callback?next=/profile` } });
     if (error) setOauthError(error.message);
   };
   const submit = async (event: FormEvent<HTMLFormElement>) => {
