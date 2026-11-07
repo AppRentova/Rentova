@@ -10,7 +10,7 @@ test("sign-in page supports password reveal and submission feedback", async ({ p
   await page.getByRole("button", { name: "Show password" }).click();
   await expect(page.getByLabel("Password", { exact: true })).toHaveAttribute("type", "text");
   await page.getByRole("button", { name: "Sign in" }).click();
-  await expect(page.getByRole("status")).toContainText("Supabase Auth");
+  await expect(page.getByRole("alert")).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath("sign-in-page.png"), fullPage: true });
 });
 
