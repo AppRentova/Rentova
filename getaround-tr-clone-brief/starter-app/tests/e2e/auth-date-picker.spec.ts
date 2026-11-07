@@ -5,12 +5,13 @@ test("sign-in page supports password reveal and submission feedback", async ({ p
   await page.goto("/login");
 
   await expect(page.getByRole("heading", { name: "Welcome back" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Continue with Google" })).toBeVisible();
   await page.getByLabel("Email address").fill("driver@rentova.com");
   await page.getByLabel("Password", { exact: true }).fill("rentova-demo");
   await page.getByRole("button", { name: "Show password" }).click();
   await expect(page.getByLabel("Password", { exact: true })).toHaveAttribute("type", "text");
   await page.getByRole("button", { name: "Sign in" }).click();
-  await expect(page.getByRole("alert")).toBeVisible();
+  await expect(page.locator(".login-message")).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath("sign-in-page.png"), fullPage: true });
 });
 
