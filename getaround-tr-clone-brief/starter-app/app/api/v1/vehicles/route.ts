@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { appendAuditLog, getAdminStore, getManagedVehicle } from "../../../../lib/admin-store";
+import { appendAuditLog, getAdminStore } from "../../../../lib/admin-store";
 import { z } from "zod";
 
 const submitListingSchema = z.object({

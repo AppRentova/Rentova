@@ -2,8 +2,7 @@
 
 import { ChevronRight, Edit, FileText, Image, MapPin, ShieldCheck, Upload, X, Plus } from "lucide-react";
 import { useState, useCallback } from "react";
-import { createEmptyDraft, LISTING_STEPS, type ListingStep, type ListedVehicleDraft, type ListingPhoto, type ListingDocument, type VehicleCategory, type AccessMode, type TransmissionType, saveListingDraft, loadListingDrafts, getListingProgress, REQUIRED_PHOTO_TYPES, PHOTO_TYPE_LABELS, DOCUMENT_TYPE_LABELS, VEHICLE_CATEGORIES, FUEL_TYPE_LABELS, TRANSMISSION_LABELS } from "../lib/owner-listing";
-import { listingDetailsSchema, listingPricingSchema, listingAvailabilitySchema, listingDocumentsSchema } from "../lib/owner-listing";
+import { createEmptyDraft, LISTING_STEPS, type ListingStep, type ListedVehicleDraft, type ListingPhoto, type ListingDocument, saveListingDraft, loadListingDrafts, getListingProgress, REQUIRED_PHOTO_TYPES, PHOTO_TYPE_LABELS, DOCUMENT_TYPE_LABELS, VEHICLE_CATEGORIES, FUEL_TYPE_LABELS, TRANSMISSION_LABELS } from "../lib/owner-listing";
 import { formatCurrency } from "../lib/i18n";
 
 const STEP_ICONS: Record<ListingStep, React.ElementType> = {
@@ -13,11 +12,6 @@ const STEP_ICONS: Record<ListingStep, React.ElementType> = {
   availability: MapPin,
   documents: ShieldCheck,
   review: ShieldCheck,
-};
-
-type WizardState = {
-  draft: ListedVehicleDraft;
-  currentStep: ListingStep;
 };
 
 export function OwnerListingWizard({ ownerId }: { ownerId: string }) {

@@ -4,12 +4,13 @@ import { AuthProvider } from "../components/auth-provider";
 import { LocaleProvider } from "../components/locale-provider";
 import { QueryProvider } from "../components/query-provider";
 import { SiteHeader } from "../components/site-header";
-import "maplibre-gl/dist/maplibre-gl.css";
 import "./globals.css";
+import "maplibre-gl/dist/maplibre-gl.css";
 
 export const metadata: Metadata = {
   title: { default: "Rentova — Local cars, on your time", template: "%s — Rentova" },
   description: "Find and book nearby cars by the hour or day.",
+  manifest: "/manifest.json",
 };
 
 export const viewport: Viewport = {
