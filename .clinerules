@@ -1,0 +1,6 @@
+﻿# Rentova Project Rules for Cline
+
+1. **App Directory:** The Next.js application lives in `getaround-tr-clone-brief/starter-app`. Run all npm commands inside that folder.
+2. **Mandatory Real Build Check:** NEVER assume a build passes just because `.next` exists. After any code change, you MUST run `npm run build` inside `getaround-tr-clone-brief/starter-app` and verify that the output ends with `✓ Compiled successfully` and zero TypeScript/ESLint errors.
+3. **Auto Deploy Workflow:** Once `npm run build` passes with zero errors, return to the repository root (`C:\Users\USER\Desktop\Arsen-Hub\Rentova`), stage changes (`git add .`), commit with a clear message (`git commit -m "..."`), and push to `origin main` (`git push origin main`) so Vercel automatically deploys the update.
+4. **Type Safety:** Never use `any` in TypeScript files (ESLint will fail the Vercel build). Use proper types or `as never` only when strictly needed.
