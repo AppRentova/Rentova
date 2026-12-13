@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { SearchWorkspace, type InitialSearchParams } from "../../components/search-workspace";
-import { vehicles } from "../../lib/vehicles";
+import { getActiveManagedVehicles } from "../../lib/admin-store";
 
 export const metadata: Metadata = { title: "Search cars" };
+export const dynamic = "force-dynamic";
 
 function firstString(value: string | string[] | undefined): string | undefined {
   return Array.isArray(value) ? value[0] : value;
@@ -49,7 +50,7 @@ export default async function SearchPage({
   return (
     <main className="search-page">
       <h1 className="sr-only">Cars available near {headingArea}</h1>
-      <SearchWorkspace vehicles={vehicles} initialParams={initialParams} />
+      <SearchWorkspace vehicles={getActiveManagedVehicles()} initialParams={initialParams} />
     </main>
   );
 }

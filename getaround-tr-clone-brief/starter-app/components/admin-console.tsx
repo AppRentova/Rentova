@@ -1,115 +1,114 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import type {
+  AdminAuditEntry,
+  AdminBookingRecord,
+  AdminPaymentRecord,
+  AdminQueueCase,
+  AdminVehicleRecord,
+  VehicleModerationStatus,
+} from "../lib/admin-store";
+import { formatCurrency } from "../lib/i18n";
+import type { PromoEntry } from "../lib/pricing";
 
-type CaseRow = {
-  ref: string;
-  label: string;
-  status: "Pending" | "Review" | "Flagged" | "Open" | "Approved" | "Rejected";
+type AdminPayload = {
+  vehicles: AdminVehicleRecord[];
+  bookings: AdminBookingRecord[];
+  payments: AdminPaymentRecord[];
+  promos: PromoEntry[];
+  queueCases: AdminQueueCase[];
+  auditLogs: AdminAuditEntry[];
 };
-
-type AuditEntry = {
-  id: string;
-  actor: string;
-  action: string;
-  target: string;
-  timestamp: string;
-};
-
-const initialCases: CaseRow[] = [
-  { ref: "KYC-2048", label: "Driving licence review", status: "Pending" },
-  { ref: "CAR-8831", label: "Vehicle moderation", status: "Review" },
-  { ref: "PAY-1029", label: "Authorization mismatch", status: "Flagged" },
-  { ref: "DMG-4012", label: "Damage claim", status: "Open" },
-];
-
-const mockBookings = [
-  { id: "BK-9041", vehicle: "Renault Clio", renter: "Elif D.", window: "2d · Kadıköy", status: "CONFIRMED" },
-  { id: "BK-9042", vehicle: "Volvo XC40", renter: "Murat A.", window: "3d · Bakırköy", status: "PENDING" },
-];
-
-const mockPayments = [
-  { id: "PAY-1029", booking: "BK-9041", amount: "TRY 2,890", state: "AUTHORIZED" },
-  { id: "PAY-1030", booking: "BK-9042", amount: "TRY 7,440", state: "REQUIRES_REVIEW" },
-];
 
 export function AdminConsole() {
-  const [cases, setCases] = useState<CaseRow[]>(initialCases);
-  const [auditLogs, setAuditLogs] = useState<AuditEntry[]>([
-    {
-      id: "aud_1",
-      actor: "ops@rentova",
-      action: "CASE_FLAGGED",
-      target: "PAY-1029",
-      timestamp: "10:15",
-    },
-  ]);
+  const [data, setData] = useState<AdminPayload | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [feedback, setFeedback] = useState("");
 
   useEffect(() => {
-    fetch("/api/v1/claims")
+    fetch("/api/v1/admin")
       .then((res) => (res.ok ? res.json() : null))
-      .then((payload) => {
-        const claims = payload?.data as
-          | Array<{ id: string; reportedBy: string; description: string }>
-          | undefined;
-        if (!claims?.length) return;
-        setCases((prev) => {
-          const existingRefs = new Set(prev.map((c) => c.ref));
-          const additions: CaseRow[] = claims
-            .filter((c) => !existingRefs.has(c.id))
-            .map((c) => ({
-              ref: c.id,
-              label: `${c.reportedBy} claim: ${c.description.slice(0, 48)}`,
-              status: "Open",
-            }));
-          return [...additions, ...prev];
-        });
+      .then((json) => {
+        if (json?.data) setData(json.data);
       })
       .catch(() => {
-        /* ignore network errors */
+        /* ignore */
       });
   }, []);
 
-  const decide = (ref: string, decision: "Approved" | "Rejected") => {
-    setCases((prev) =>
-      prev.map((item) => (item.ref === ref ? { ...item, status: decision } : item)),
-    );
-    const now = new Date().toLocaleTimeString("tr-TR", {
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-    setAuditLogs((prev) => [
-      {
-        id: `aud_${Date.now()}_${ref}`,
-        actor: "ops@rentova",
-        action: decision === "Approved" ? "CASE_APPROVED" : "CASE_REJECTED",
-        target: ref,
-        timestamp: now,
-      },
-      ...prev,
-    ]);
+  const dispatchAdmin = async (body: Record<string, unknown>, message: string) => {
+    setBusy(true);
+    setFeedback("");
+    try {
+      const response = await fetch("/api/v1/admin", {
+        method: "PATCH",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const json = await response.json();
+      if (response.ok && json?.data) {
+        setData(json.data);
+        setFeedback(message);
+      }
+    } finally {
+      setBusy(false);
+    }
   };
 
-  const pendingCount = cases.filter(
+  if (!data) {
+    return (
+      <main className="dashboard-shell">
+        <nav className="dashboard-nav" aria-label="Operations navigation">
+          <strong>Operations</strong>
+          <a href="#queue">Review queue</a>
+          <a href="#vehicles">Vehicles</a>
+          <a href="#bookings">Bookings</a>
+          <a href="#payments">Payments</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#promos">Promos</a>
+          <a href="#audit">Audit log</a>
+        </nav>
+        <section className="dashboard-content">
+          <h1 className="page-title">Operations without blind spots.</h1>
+          <p className="page-lead">Loading operational store…</p>
+        </section>
+      </main>
+    );
+  }
+
+  const pendingCount = data.queueCases.filter(
     (c) => c.status === "Pending" || c.status === "Review",
   ).length;
-  const alertCount = cases.filter((c) => c.status === "Flagged" || c.status === "Open").length;
+  const alertCount = data.queueCases.filter(
+    (c) => c.status === "Flagged" || c.status === "Open",
+  ).length;
 
   return (
     <main className="dashboard-shell">
       <nav className="dashboard-nav" aria-label="Operations navigation">
         <strong>Operations</strong>
         <a href="#queue">Review queue</a>
+        <a href="#vehicles">Vehicles</a>
         <a href="#bookings">Bookings</a>
         <a href="#payments">Payments</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#promos">Promos</a>
         <a href="#audit">Audit log</a>
       </nav>
       <section className="dashboard-content">
         <h1 className="page-title">Operations without blind spots.</h1>
         <p className="page-lead">
-          Mock administration data. Production access must use RBAC and MFA-ready
-          authentication.
+          Centralized operational panel controlling vehicle listings, reserved parking, Pro
+          partner status, bookings, payment captures, reviews and promo codes.
         </p>
+
+        {feedback && (
+          <p className="login-message" role="status" style={{ marginBottom: 18 }}>
+            {feedback}
+          </p>
+        )}
+
         <div className="data-grid">
           <div className="metric">
             <span>Open review queue</span>
@@ -120,8 +119,10 @@ export function AdminConsole() {
             <strong>{alertCount}</strong>
           </div>
           <div className="metric">
-            <span>Audit entries</span>
-            <strong>{auditLogs.length}</strong>
+            <span>Live bookings / Audit entries</span>
+            <strong>
+              {data.bookings.length} / {data.auditLogs.length}
+            </strong>
           </div>
         </div>
 
@@ -137,7 +138,7 @@ export function AdminConsole() {
               </tr>
             </thead>
             <tbody>
-              {cases.map((r) => (
+              {data.queueCases.map((r) => (
                 <tr key={r.ref}>
                   <td>{r.ref}</td>
                   <td>{r.label}</td>
@@ -148,17 +149,139 @@ export function AdminConsole() {
                     <div className="admin-actions-cell">
                       <button
                         type="button"
+                        disabled={busy}
                         className="admin-action-btn approve"
-                        onClick={() => decide(r.ref, "Approved")}
+                        onClick={() =>
+                          dispatchAdmin(
+                            { type: "QUEUE_DECISION", ref: r.ref, decision: "Approved" },
+                            `Approved ${r.ref}.`,
+                          )
+                        }
                       >
                         Approve
                       </button>
                       <button
                         type="button"
+                        disabled={busy}
                         className="admin-action-btn reject"
-                        onClick={() => decide(r.ref, "Rejected")}
+                        onClick={() =>
+                          dispatchAdmin(
+                            { type: "QUEUE_DECISION", ref: r.ref, decision: "Rejected" },
+                            `Rejected ${r.ref}.`,
+                          )
+                        }
                       >
                         Reject
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+
+        <section id="vehicles" className="owner-vehicle-section">
+          <h2>Vehicle inventory &amp; moderation</h2>
+          <p className="page-lead" style={{ marginBottom: 14 }}>
+            Changes here update the live car detail and booking pages immediately.
+          </p>
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>Vehicle</th>
+                <th>Owner</th>
+                <th>Daily rate</th>
+                <th>Reserved parking</th>
+                <th>Status</th>
+                <th>Controls</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.vehicles.map((v) => (
+                <tr key={v.id}>
+                  <td>
+                    <strong>{v.name}</strong> ({v.district})
+                  </td>
+                  <td>
+                    {v.ownerName} {v.isProOwner ? "· Pro" : ""}
+                  </td>
+                  <td>{formatCurrency(v.dailyPrice)}</td>
+                  <td>{v.reservedParking ? "Yes" : "No"}</td>
+                  <td>
+                    <span className="status">{v.moderationStatus}</span>
+                  </td>
+                  <td>
+                    <div className="admin-actions-cell" style={{ flexWrap: "wrap" }}>
+                      <select
+                        aria-label={`Moderation status for ${v.name}`}
+                        value={v.moderationStatus}
+                        disabled={busy}
+                        onChange={(e) =>
+                          dispatchAdmin(
+                            {
+                              type: "VEHICLE_UPDATE",
+                              vehicleId: v.id,
+                              moderationStatus: e.target.value as VehicleModerationStatus,
+                            },
+                            `${v.name} status set to ${e.target.value}.`,
+                          )
+                        }
+                      >
+                        <option value="ACTIVE">ACTIVE</option>
+                        <option value="IN_REVIEW">IN_REVIEW</option>
+                        <option value="PAUSED">PAUSED</option>
+                      </select>
+                      <button
+                        type="button"
+                        disabled={busy}
+                        className="admin-action-btn approve"
+                        onClick={() =>
+                          dispatchAdmin(
+                            {
+                              type: "VEHICLE_UPDATE",
+                              vehicleId: v.id,
+                              reservedParking: !v.reservedParking,
+                            },
+                            `Updated reserved parking for ${v.name}.`,
+                          )
+                        }
+                      >
+                        Toggle parking
+                      </button>
+                      <button
+                        type="button"
+                        disabled={busy}
+                        className="admin-action-btn approve"
+                        onClick={() =>
+                          dispatchAdmin(
+                            {
+                              type: "VEHICLE_UPDATE",
+                              vehicleId: v.id,
+                              isProOwner: !v.isProOwner,
+                            },
+                            `Updated Pro badge for ${v.name}.`,
+                          )
+                        }
+                      >
+                        Toggle Pro
+                      </button>
+                      <button
+                        type="button"
+                        disabled={busy}
+                        className="admin-action-btn approve"
+                        onClick={() =>
+                          dispatchAdmin(
+                            {
+                              type: "VEHICLE_UPDATE",
+                              vehicleId: v.id,
+                              dailyPrice: v.dailyPrice + 100,
+                            },
+                            `Increased ${v.name} daily rate by TRY 100.`,
+                          )
+                        }
+                      >
+                        +TRY 100
                       </button>
                     </div>
                   </td>
@@ -175,18 +298,25 @@ export function AdminConsole() {
               <tr>
                 <th>Booking</th>
                 <th>Vehicle</th>
-                <th>Renter</th>
-                <th>Window</th>
+                <th>Driver</th>
+                <th>Plan / Extra km</th>
+                <th>Total / Deposit</th>
                 <th>Status</th>
               </tr>
             </thead>
             <tbody>
-              {mockBookings.map((b) => (
+              {data.bookings.map((b) => (
                 <tr key={b.id}>
                   <td>{b.id}</td>
-                  <td>{b.vehicle}</td>
-                  <td>{b.renter}</td>
-                  <td>{b.window}</td>
+                  <td>{b.vehicleName}</td>
+                  <td>{b.driverName}</td>
+                  <td>
+                    {b.protectionPlan} · +{b.extraMileageKm} km
+                    {b.promoCode ? ` · ${b.promoCode}` : ""}
+                  </td>
+                  <td>
+                    {formatCurrency(b.totalAmount)} / Hold {formatCurrency(b.depositAmount)}
+                  </td>
                   <td>
                     <span className="status">{b.status}</span>
                   </td>
@@ -197,24 +327,148 @@ export function AdminConsole() {
         </section>
 
         <section id="payments" className="owner-vehicle-section">
-          <h2>Payment authorizations</h2>
+          <h2>Payment authorizations &amp; deposit holds</h2>
           <table className="data-table">
             <thead>
               <tr>
                 <th>Reference</th>
                 <th>Booking</th>
                 <th>Amount</th>
+                <th>Deposit hold</th>
                 <th>State</th>
+                <th>Action</th>
               </tr>
             </thead>
             <tbody>
-              {mockPayments.map((p) => (
+              {data.payments.map((p) => (
                 <tr key={p.id}>
                   <td>{p.id}</td>
-                  <td>{p.booking}</td>
-                  <td>{p.amount}</td>
+                  <td>{p.bookingId}</td>
+                  <td>{formatCurrency(p.amount)}</td>
+                  <td>{formatCurrency(p.depositHold)}</td>
                   <td>
-                    <span className="status">{p.state}</span>
+                    <span className="status">{p.status}</span>
+                  </td>
+                  <td>
+                    <div className="admin-actions-cell">
+                      <button
+                        type="button"
+                        disabled={busy}
+                        className="admin-action-btn approve"
+                        onClick={() =>
+                          dispatchAdmin(
+                            { type: "PAYMENT_ACTION", paymentId: p.id, status: "CAPTURED" },
+                            `Captured payment ${p.id}.`,
+                          )
+                        }
+                      >
+                        Capture
+                      </button>
+                      <button
+                        type="button"
+                        disabled={busy}
+                        className="admin-action-btn reject"
+                        onClick={() =>
+                          dispatchAdmin(
+                            { type: "PAYMENT_ACTION", paymentId: p.id, status: "REFUNDED" },
+                            `Refunded payment ${p.id}.`,
+                          )
+                        }
+                      >
+                        Refund
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+
+        <section id="reviews" className="owner-vehicle-section">
+          <h2>Reviews moderation</h2>
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>Vehicle</th>
+                <th>Reviewer</th>
+                <th>Rating &amp; comment</th>
+                <th>Visibility</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.vehicles.slice(0, 3).flatMap((v) =>
+                v.reviews.map((rev) => (
+                  <tr key={`${v.id}-${rev.id}`}>
+                    <td>{v.name}</td>
+                    <td>{rev.author}</td>
+                    <td>
+                      ★ {rev.rating} — {rev.comment}
+                    </td>
+                    <td>{rev.hidden ? "Hidden" : "Visible"}</td>
+                    <td>
+                      <button
+                        type="button"
+                        disabled={busy}
+                        className="admin-action-btn approve"
+                        onClick={() =>
+                          dispatchAdmin(
+                            {
+                              type: "REVIEW_TOGGLE",
+                              vehicleId: v.id,
+                              reviewId: rev.id,
+                              hidden: !rev.hidden,
+                            },
+                            rev.hidden ? "Restored review." : "Hid review from listing.",
+                          )
+                        }
+                      >
+                        {rev.hidden ? "Restore" : "Hide"}
+                      </button>
+                    </td>
+                  </tr>
+                )),
+              )}
+            </tbody>
+          </table>
+        </section>
+
+        <section id="promos" className="owner-vehicle-section">
+          <h2>Promo codes</h2>
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Offer</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.promos.map((promo) => (
+                <tr key={promo.code}>
+                  <td>
+                    <strong>{promo.code}</strong>
+                  </td>
+                  <td>{promo.description}</td>
+                  <td>
+                    <span className="status">{promo.active ? "Active" : "Paused"}</span>
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      disabled={busy}
+                      className="admin-action-btn approve"
+                      onClick={() =>
+                        dispatchAdmin(
+                          { type: "PROMO_TOGGLE", code: promo.code, active: !promo.active },
+                          `${promo.code} ${promo.active ? "paused" : "activated"}.`,
+                        )
+                      }
+                    >
+                      {promo.active ? "Pause" : "Activate"}
+                    </button>
                   </td>
                 </tr>
               ))}
@@ -231,15 +485,17 @@ export function AdminConsole() {
                 <th>Actor</th>
                 <th>Action</th>
                 <th>Target</th>
+                <th>Details</th>
               </tr>
             </thead>
             <tbody>
-              {auditLogs.map((entry) => (
+              {data.auditLogs.map((entry) => (
                 <tr key={entry.id}>
                   <td>{entry.timestamp}</td>
                   <td>{entry.actor}</td>
                   <td>{entry.action}</td>
                   <td>{entry.target}</td>
+                  <td>{entry.detail ?? "—"}</td>
                 </tr>
               ))}
             </tbody>

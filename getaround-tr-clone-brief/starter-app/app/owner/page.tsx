@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { OwnerOperations } from "../../components/owner-operations";
 import { OwnerVehicleManager } from "../../components/owner-vehicle-manager";
 
@@ -16,6 +17,7 @@ export default function OwnerPage() {
         <a href="#vehicles">Vehicles</a>
         <a href="#calendar">Calendar</a>
         <a href="#earnings">Earnings</a>
+        <a href="/owner/list" className="button button-lime">List a new car <span style={{ marginLeft: 6 }}>+</span></a>
       </nav>
       <section className="dashboard-content" id="overview">
         <h1 className="page-title">Your fleet, one clear view.</h1>

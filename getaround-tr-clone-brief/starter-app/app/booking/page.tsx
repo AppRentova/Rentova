@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import { BookingFlow } from "../../components/booking-flow";
+import { getActiveManagedVehicles, getAdminStore, getManagedVehicle } from "../../lib/admin-store";
 
 export const metadata: Metadata = { title: "Complete booking" };
+export const dynamic = "force-dynamic";
+
+function firstString(value: string | string[] | undefined): string | undefined {
+  return Array.isArray(value) ? value[0] : value;
+}
 
 export default async function BookingPage({
   searchParams,
@@ -9,16 +15,31 @@ export default async function BookingPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const params = await searchParams;
-  const vehicleParam = Array.isArray(params.vehicle) ? params.vehicle[0] : params.vehicle;
+  const vehicleParam = firstString(params.vehicle);
+  const allActive = getActiveManagedVehicles();
+  const initialVehicle =
+    (vehicleParam ? getManagedVehicle(vehicleParam) : undefined) ?? allActive[0];
+  const stepParam = firstString(params.step) === "mileage" ? "mileage" : "pay";
 
   return (
     <main className="page-shell">
-      <h1 className="page-title">Complete your booking.</h1>
+      <h1 className="page-title">
+        {stepParam === "mileage" ? "Adjust mileage allowance." : "Confirm and pay."}
+      </h1>
       <p className="page-lead">
-        Review protection options, confirm driver verification and authorize your trip with
-        transparent pricing.
+        Review mileage allowance, protection plans, driver verification and transparent deposit
+        terms.
       </p>
-      <BookingFlow initialVehicleId={vehicleParam} />
+      <BookingFlow
+        vehicle={initialVehicle}
+        allVehicles={allActive}
+        activePromos={getAdminStore().promos}
+        initialPickupDate={firstString(params.pickupDate)}
+        initialPickupTime={firstString(params.pickupTime)}
+        initialReturnDate={firstString(params.returnDate)}
+        initialReturnTime={firstString(params.returnTime)}
+        initialStep={stepParam}
+      />
     </main>
   );
 }

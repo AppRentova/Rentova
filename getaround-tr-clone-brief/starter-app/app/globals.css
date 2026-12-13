@@ -154,3 +154,171 @@
 .trust-grid p{margin:0;color:var(--muted);font-size:.92rem}
 
 @media(max-width:900px){.trips-shell,.earnings-calculator,.trust-grid,.trip-inputs-row,.walkaround-grid{grid-template-columns:1fr}.availability-pills{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Car Detail Upgrade */
+.car-gallery{position:relative}
+.car-gallery-track{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(300px,420px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.car-gallery-track::-webkit-scrollbar{display:none}
+.car-gallery-slide{position:relative;height:260px;border-radius:var(--radius);overflow:hidden;background:#e8e4ee;scroll-snap-align:start}
+.car-gallery-slide img{object-fit:cover}
+.car-gallery-controls{position:absolute;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;padding:4px 8px;border-radius:var(--radius);background:rgba(25,9,42,.82);color:white;font-size:.76rem;font-weight:750}
+.car-gallery-controls button{width:28px;height:28px;display:grid;place-items:center;border:0;border-radius:var(--radius);background:transparent;color:white;cursor:pointer}
+.car-gallery-controls button:disabled{opacity:.35;cursor:not-allowed}
+
+.detail-meta-row{margin:0;color:var(--muted);font-size:.95rem}
+.detail-sections{display:grid;gap:28px}
+.detail-card{padding:20px;background:white;border:1px solid var(--line);border-radius:var(--radius)}
+.detail-section-block h2{margin:0 0 12px;font-size:1.22rem}
+.detail-rating-summary{display:grid;grid-template-columns:1fr 1fr;background:white;border:1px solid var(--line);border-radius:var(--radius)}
+.detail-rating-summary>div,.detail-rating-summary>a{padding:18px;display:grid;justify-items:center;gap:4px}
+.detail-rating-summary>div{border-right:1px solid var(--line)}
+.detail-rating-summary strong{font-size:1.6rem;line-height:1.1}
+.detail-rating-summary span{color:var(--muted);font-size:.86rem;text-decoration:underline}
+.detail-stars{display:inline-flex;gap:3px;color:var(--purple)}
+.detail-stars svg{width:14px;height:14px;fill:currentColor}
+
+.access-callout{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.access-callout h2{margin:0 0 6px;font-size:1.05rem}
+.access-callout p{margin:0 0 10px;color:var(--muted);font-size:.9rem}
+.access-callout-icon{width:54px;height:54px;flex-shrink:0;display:grid;place-items:center;border-radius:50%;background:var(--purple);color:white}
+.access-callout-icon svg{width:24px;height:24px}
+
+.pickup-location-card{display:grid;grid-template-columns:1fr 260px;gap:18px;align-items:center}
+.pickup-address-line{margin:0 0 12px;display:flex;align-items:center;gap:8px;font-weight:700}
+.pickup-address-line svg{color:var(--purple);flex-shrink:0}
+.pickup-parking-note{padding:12px;display:flex;align-items:flex-start;gap:10px;border-radius:var(--radius);background:var(--paper);color:var(--ink);font-size:.86rem}
+.pickup-parking-note svg{color:var(--violet);flex-shrink:0;margin-top:2px}
+.detail-mini-map{width:100%;height:160px;border-radius:var(--radius);overflow:hidden;background:#e9e5ee}
+
+.owner-profile-card{display:grid;gap:14px}
+.owner-profile-top{display:flex;align-items:center;gap:14px}
+.owner-avatar{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:var(--aubergine);color:var(--lime);font-weight:850}
+.owner-name-row{display:flex;align-items:center;gap:8px}
+.owner-pro-badge{padding:2px 7px;border-radius:var(--radius);background:#f2e4fb;color:var(--violet);font-size:.7rem;font-weight:800}
+.owner-profile-top p{margin:3px 0 0;color:var(--muted);font-size:.84rem}
+.owner-program-row{padding-top:12px;border-top:1px solid var(--line);display:flex;align-items:center;gap:8px;color:var(--ink);font-size:.86rem;font-weight:650}
+.owner-program-row svg{color:var(--purple)}
+
+.description-clamped{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0}
+.expand-desc-btn{margin-top:10px;padding:0;border:0;background:none;color:var(--purple);font-weight:800;cursor:pointer}
+.detail-single-feature{margin:0;display:flex;align-items:center;gap:10px;font-weight:650}
+.detail-single-feature svg{color:var(--purple)}
+.detail-spec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.detail-spec-grid>div{display:flex;align-items:center;gap:10px;font-size:.94rem}
+.detail-spec-grid svg{color:var(--purple);flex-shrink:0}
+
+.reviews-card{display:grid;gap:22px}
+.reviews-overview{display:grid;grid-template-columns:130px 1fr;gap:22px;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.reviews-score-col{display:grid;justify-items:center;gap:4px}
+.reviews-score-col strong{font-size:2rem;line-height:1}
+.reviews-score-col span{color:var(--muted);font-size:.82rem}
+.reviews-bars{display:grid;gap:5px}
+.reviews-bar-row{display:grid;grid-template-columns:16px 1fr;align-items:center;gap:10px;font-size:.78rem;color:var(--muted)}
+.reviews-bar-track{height:6px;border-radius:var(--radius);background:var(--paper);overflow:hidden}
+.reviews-bar-fill{height:100%;background:var(--purple)}
+.reviews-list{display:grid;gap:18px}
+.review-entry{padding-bottom:16px;border-bottom:1px solid var(--line);display:grid;gap:8px}
+.review-entry:last-child{padding-bottom:0;border-bottom:0}
+.review-entry-head{display:flex;align-items:center;gap:10px}
+.review-avatar{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:var(--paper);color:var(--violet)}
+.review-entry-head small{display:block;color:var(--muted)}
+.review-entry-meta{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--muted)}
+.review-inline-stars{color:var(--purple)}
+.review-entry p{margin:0}
+.review-tags{display:flex;flex-wrap:wrap;gap:6px}
+.review-tags span{padding:4px 9px;border-radius:var(--radius);background:var(--paper);color:var(--ink);font-size:.74rem;font-weight:700}
+
+/* Detail sticky sidebar */
+.detail-sidebar{display:grid;gap:14px;align-self:start;position:sticky;top:92px}
+.detail-booking-card{position:static;border:1px solid var(--line)}
+.booking-dates-label{display:block;margin-bottom:8px;font-size:.72rem;font-weight:850;color:var(--muted);letter-spacing:.05em}
+.detail-date-rows{display:grid;gap:8px;margin-bottom:16px}
+.detail-date-row{display:grid;grid-template-columns:1fr 94px;border:1px solid #c8c4d0;border-radius:var(--radius);overflow:hidden;background:white}
+.detail-date-btn{height:44px;padding:0 11px;display:flex;align-items:center;gap:8px;border:0;border-right:1px solid #c8c4d0;background:white;color:var(--ink);font-size:.84rem;font-weight:650;cursor:pointer;text-align:left}
+.detail-date-btn svg{color:var(--purple)}
+.detail-time-select{height:44px;padding:0 8px;border:0;background:white;color:var(--ink);font-size:.84rem;font-weight:650;cursor:pointer}
+.detail-range-popover{max-width:calc(100vw - 24px)}
+.calendar-grids-multi{display:flex;flex-wrap:wrap;gap:18px}
+.detail-price-summary{margin:12px 0 16px;display:grid;gap:2px}
+.detail-price-numbers{display:flex;align-items:baseline;gap:8px}
+.detail-price-numbers del{color:var(--muted);font-size:1.05rem;font-weight:700}
+.detail-price-numbers strong{font-size:1.5rem;font-variant-numeric:tabular-nums}
+.detail-price-summary>span{color:var(--muted);font-size:.82rem}
+.detail-book-btn{width:100%}
+.free-cancellation-box{padding:13px 15px;display:flex;align-items:flex-start;gap:10px;border-radius:var(--radius);background:#eaf7ee;color:#1b5e34}
+.free-cancellation-box svg{flex-shrink:0;margin-top:2px}
+.free-cancellation-box strong{display:block;font-size:.88rem}
+.free-cancellation-box span{font-size:.8rem}
+.detail-included-box{padding:16px;background:white;border:1px solid var(--line);border-radius:var(--radius)}
+.detail-included-box h3{margin:0 0 12px;font-size:1rem}
+.detail-included-box ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.detail-included-box li{display:flex;align-items:flex-start;gap:9px;font-size:.86rem}
+.detail-included-box li svg{color:#1b5e34;flex-shrink:0;margin-top:2px}
+.detail-included-box li>div{display:grid;gap:2px}
+
+/* Booking 2-step checkout */
+.booking-main-col{display:grid;gap:14px}
+.booking-stepper{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.booking-stepper button{min-height:42px;padding:0 12px;border:1px solid var(--line);border-radius:var(--radius);background:white;color:var(--muted);font-size:.84rem;font-weight:800;cursor:pointer}
+.booking-stepper button.is-active{border-color:var(--purple);background:var(--aubergine);color:white}
+.booking-vehicle-switch label{display:grid;gap:6px;font-size:.78rem;font-weight:800}
+.booking-vehicle-switch select{height:44px;padding:0 10px;border:1px solid #c8c4d0;border-radius:var(--radius);background:white;color:var(--ink)}
+.mileage-slider-card{padding:18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);display:grid;gap:12px}
+.mileage-slider-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mileage-pill{padding:4px 10px;border-radius:var(--radius);background:var(--lime);color:var(--aubergine);font-size:.78rem;font-weight:800}
+.mileage-slider-card input[type="range"]{accent-color:var(--purple);width:100%}
+.mileage-ticks{display:flex;flex-wrap:wrap;gap:6px}
+.mileage-ticks button{min-height:34px;padding:0 10px;border:1px solid var(--line);border-radius:var(--radius);background:white;color:var(--ink);font-size:.76rem;font-weight:750;cursor:pointer}
+.mileage-ticks button.is-active{border-color:var(--purple);background:#f2e4fb;color:var(--violet)}
+.mileage-overage-note{margin:0;padding:10px 12px;border-radius:var(--radius);background:white;color:var(--muted);font-size:.82rem}
+
+.protection-cards{display:grid;gap:10px;margin-top:12px}
+.protection-card{padding:14px;display:flex;align-items:center;justify-content:space-between;gap:14px;border:1px solid var(--line);border-radius:var(--radius);background:white;cursor:pointer}
+.protection-card.is-selected{border-color:var(--purple);background:#faf5fe}
+.protection-title-row{display:flex;align-items:center;gap:8px}
+.top-choice-badge{padding:2px 8px;border-radius:var(--radius);background:#eaf7ee;color:#1b5e34;font-size:.7rem;font-weight:800}
+.protection-card p{margin:4px 0 0;color:var(--muted);font-size:.82rem}
+.protection-right{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.protection-right input{accent-color:var(--purple);width:18px;height:18px}
+.booking-info-strip{margin-top:12px;padding:10px 12px;display:flex;align-items:center;gap:8px;border-radius:var(--radius);background:var(--paper);font-size:.84rem;font-weight:650}
+.booking-info-strip svg{color:var(--purple)}
+
+.payment-mock-card{display:grid;gap:12px;margin-top:10px;padding:16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper)}
+.payment-mock-card label:not(.walkaround-item){display:grid;gap:6px;font-size:.78rem;font-weight:800}
+.payment-mock-card input[type="text"]{height:44px;padding:0 12px;border:1px solid #c8c4d0;border-radius:var(--radius);background:white;color:var(--ink)}
+
+.booking-summary-col{position:sticky;top:92px}
+.summary-car-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.summary-car-head h2{margin:0;font-size:1.15rem}
+.summary-car-head p{margin:4px 0 0;color:var(--muted);font-size:.82rem}
+.summary-dates-block{margin-top:14px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;gap:2px;font-size:.86rem}
+.summary-driver-block{margin-top:12px;display:flex;align-items:center;justify-content:space-between;font-size:.86rem}
+.summary-driver-block button{border:0;background:none;cursor:pointer}
+.summary-driver-input{width:100%;height:38px;margin-top:8px;padding:0 10px;border:1px solid #c8c4d0;border-radius:var(--radius)}
+.promo-apply-row{display:flex;gap:8px;margin-top:8px}
+.promo-apply-row input{flex:1;min-width:0;height:40px;padding:0 10px;border:1px solid #c8c4d0;border-radius:var(--radius)}
+.deposit-hold-box{margin-top:16px;padding:12px;border-radius:var(--radius);background:var(--paper);display:grid;gap:3px;font-size:.84rem}
+.deposit-hold-box span{color:var(--violet);font-weight:700}
+.deposit-hold-box small{color:var(--muted);font-size:.76rem}
+.summary-assurances{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:6px;color:var(--muted);font-size:.8rem}
+.summary-assurances li{display:flex;align-items:center;gap:6px}
+.summary-assurances svg{color:#1b5e34}
+
+/* Owner Earnings Estimator Bar */
+.estimator-banner{padding:28px;border-radius:var(--radius);background:#eae6f7;display:grid;gap:18px}
+.estimator-banner h2{margin:0;text-align:center;font-size:1.8rem}
+.estimator-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.2fr) auto;gap:8px;padding:10px;border-radius:var(--radius);background:white;border:1px solid var(--line);align-items:center}
+.estimator-bar label{display:grid;gap:3px;padding:0 10px;border-right:1px solid var(--line)}
+.estimator-bar label:last-of-type{border-right:0}
+.estimator-bar label span{font-size:.7rem;font-weight:800;color:var(--muted);text-transform:uppercase}
+.estimator-bar select,.estimator-bar input{height:36px;border:0;background:transparent;color:var(--ink);font-weight:700;outline:none}
+.estimator-submit-btn{width:42px;height:42px;display:grid;place-items:center;border:0;border-radius:var(--radius);background:var(--aubergine);color:white;cursor:pointer}
+.estimator-results{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:18px;border-radius:var(--radius);background:white}
+.estimator-modes{display:grid;gap:12px;align-content:start}
+.estimator-mode-buttons{display:flex;flex-wrap:wrap;gap:8px}
+.estimator-mode-buttons button{min-height:38px;padding:0 12px;border:1px solid var(--line);border-radius:var(--radius);background:white;color:var(--ink);font-size:.82rem;font-weight:750;cursor:pointer}
+.estimator-mode-buttons button.is-active{border-color:var(--purple);background:#f2e4fb;color:var(--violet)}
+.estimator-days-slider{display:grid;gap:6px;font-size:.84rem}
+.estimator-days-slider input{accent-color:var(--purple)}
+
+@media(max-width:900px){.detail-sidebar,.booking-summary-col{position:static}.pickup-location-card,.detail-spec-grid,.reviews-overview,.estimator-bar,.estimator-results{grid-template-columns:1fr}.estimator-bar label{border-right:0;border-bottom:1px solid var(--line);padding:6px 4px}}

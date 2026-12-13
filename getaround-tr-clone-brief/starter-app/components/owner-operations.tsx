@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowRight } from "lucide-react";
 import { useState } from "react";
 import { formatCurrency } from "../lib/i18n";
 
@@ -11,6 +12,24 @@ type BookingRequest = {
   payout: number;
   status: "Pending" | "Confirmed" | "Declined";
 };
+
+const MAKE_MODELS: Record<string, { models: string[]; baseRate: number }> = {
+  Renault: { models: ["Clio", "Megane", "Captur"], baseRate: 1280 },
+  Toyota: { models: ["Corolla Cross", "Corolla Hybrid", "Yaris"], baseRate: 1480 },
+  Peugeot: { models: ["208", "2008", "3008"], baseRate: 1380 },
+  Fiat: { models: ["Egea", "500"], baseRate: 1180 },
+  Hyundai: { models: ["i20", "Bayon", "Tucson"], baseRate: 1340 },
+  Volkswagen: { models: ["Polo", "Golf", "T-Roc"], baseRate: 1520 },
+  BMW: { models: ["3 Series", "1 Series", "X1"], baseRate: 2150 },
+  Tesla: { models: ["Model 3", "Model Y"], baseRate: 2450 },
+};
+
+const MILEAGE_BANDS = [
+  { label: "0-50,000 km", factor: 1.05 },
+  { label: "50-100,000 km", factor: 1 },
+  { label: "100-150,000 km", factor: 0.92 },
+  { label: "150-200,000 km", factor: 0.85 },
+];
 
 const initialRequests: BookingRequest[] = [
   {
@@ -38,11 +57,21 @@ export function OwnerOperations() {
   const [blockedDays, setBlockedDays] = useState<string[]>(["Wed"]);
   const [claimStatus, setClaimStatus] = useState("");
 
-  // Earnings calculator state
-  const [cityMultiplier, setCityMultiplier] = useState(1);
-  const [segmentBaseRate, setSegmentBaseRate] = useState(1450);
+  // Car earnings estimator bar state (matching List your car flow)
+  const [make, setMake] = useState("Peugeot");
+  const [model, setModel] = useState("208");
+  const [year, setYear] = useState("2024");
+  const [mileageBand, setMileageBand] = useState("50-100,000 km");
+  const [nearAddress, setNearAddress] = useState("Kadıköy, Istanbul");
+  const [rentalMode, setRentalMode] = useState<"CONNECT" | "KEY_EXCHANGE">("CONNECT");
   const [sharedDays, setSharedDays] = useState(14);
-  const [useConnect, setUseConnect] = useState(true);
+  const [estimatorExpanded, setEstimatorExpanded] = useState(true);
+
+  const handleMakeChange = (nextMake: string) => {
+    setMake(nextMake);
+    const models = MAKE_MODELS[nextMake]?.models ?? ["Standard"];
+    setModel(models[0]);
+  };
 
   const toggleDay = (day: string) => {
     setBlockedDays((prev) =>
@@ -70,16 +99,21 @@ export function OwnerOperations() {
       });
       const json = await response.json();
       if (!response.ok) throw new Error("Failed");
-      setClaimStatus(
-        `Claim ${json.data.id} opened (${json.data.deadlineNote})`,
-      );
+      setClaimStatus(`Claim ${json.data.id} opened (${json.data.deadlineNote})`);
     } catch {
       setClaimStatus("Could not submit owner claim.");
     }
   };
 
-  const connectBoost = useConnect ? 1.2 : 1;
-  const grossMonthly = Math.round(segmentBaseRate * sharedDays * cityMultiplier * connectBoost);
+  const makeRate = MAKE_MODELS[make]?.baseRate ?? 1350;
+  const mileageFactor =
+    MILEAGE_BANDS.find((band) => band.label === mileageBand)?.factor ?? 1;
+  const yearFactor = Number(year) >= 2023 ? 1.08 : 0.96;
+  const connectBoost = rentalMode === "CONNECT" ? 1.2 : 1;
+
+  const grossMonthly = Math.round(
+    makeRate * sharedDays * mileageFactor * yearFactor * connectBoost,
+  );
   const platformFee = Math.round(grossMonthly * 0.15);
   const netMonthly = grossMonthly - platformFee;
 
@@ -175,71 +209,123 @@ export function OwnerOperations() {
       </section>
 
       <section id="earnings" className="owner-vehicle-section">
-        <h2>Owner earnings calculator &amp; payouts</h2>
-        <p className="page-lead" style={{ marginBottom: 18 }}>
-          Estimate monthly net payouts based on city demand, vehicle segment and Rentova Connect
-          24/7 availability.
-        </p>
-
-        <div className="earnings-calculator">
-          <div className="earnings-inputs">
+        <div className="estimator-banner">
+          <h2>Estimate your car&apos;s earnings</h2>
+          <div className="estimator-bar">
             <label>
-              <span>City</span>
-              <select
-                value={cityMultiplier}
-                onChange={(e) => setCityMultiplier(Number(e.target.value))}
-              >
-                <option value="1">Istanbul</option>
-                <option value="0.9">Ankara</option>
-                <option value="0.95">Izmir</option>
-                <option value="1.05">Antalya</option>
+              <span>Make</span>
+              <select value={make} onChange={(e) => handleMakeChange(e.target.value)}>
+                {Object.keys(MAKE_MODELS).map((brand) => (
+                  <option key={brand} value={brand}>
+                    {brand}
+                  </option>
+                ))}
               </select>
             </label>
             <label>
-              <span>Vehicle segment</span>
-              <select
-                value={segmentBaseRate}
-                onChange={(e) => setSegmentBaseRate(Number(e.target.value))}
-              >
-                <option value="1250">City Compact (TRY 1,250/day)</option>
-                <option value="1450">SUV / Crossover (TRY 1,450/day)</option>
-                <option value="2100">Executive / EV (TRY 2,100/day)</option>
+              <span>Model</span>
+              <select value={model} onChange={(e) => setModel(e.target.value)}>
+                {(MAKE_MODELS[make]?.models ?? ["Standard"]).map((m) => (
+                  <option key={m} value={m}>
+                    {m}
+                  </option>
+                ))}
               </select>
             </label>
             <label>
-              <span>Days shared per month: {sharedDays} days</span>
+              <span>Year</span>
+              <select value={year} onChange={(e) => setYear(e.target.value)}>
+                {["2025", "2024", "2023", "2022", "2021", "2020"].map((yr) => (
+                  <option key={yr} value={yr}>
+                    {yr}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              <span>Mileage</span>
+              <select value={mileageBand} onChange={(e) => setMileageBand(e.target.value)}>
+                {MILEAGE_BANDS.map((band) => (
+                  <option key={band.label} value={band.label}>
+                    {band.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              <span>Near</span>
               <input
-                type="range"
-                min="4"
-                max="26"
-                value={sharedDays}
-                onChange={(e) => setSharedDays(Number(e.target.value))}
+                type="text"
+                placeholder="Address"
+                value={nearAddress}
+                onChange={(e) => setNearAddress(e.target.value)}
               />
             </label>
-            <label className="walkaround-item">
-              <input
-                type="checkbox"
-                checked={useConnect}
-                onChange={(e) => setUseConnect(e.target.checked)}
-              />
-              Enable Rentova Connect (+20% utilisation)
-            </label>
+            <button
+              type="button"
+              className="estimator-submit-btn"
+              aria-label="Calculate estimated earnings"
+              onClick={() => setEstimatorExpanded(true)}
+            >
+              <ArrowRight aria-hidden="true" />
+            </button>
           </div>
 
-          <div className="earnings-output">
-            <div>
-              <span>Estimated gross revenue</span>
-              <strong>{formatCurrency(grossMonthly)}</strong>
+          {estimatorExpanded && (
+            <div className="estimator-results">
+              <div className="estimator-modes">
+                <strong>Rental mode</strong>
+                <div className="estimator-mode-buttons">
+                  <button
+                    type="button"
+                    className={rentalMode === "CONNECT" ? "is-active" : ""}
+                    onClick={() => setRentalMode("CONNECT")}
+                  >
+                    Rentova Connect (+20% bookings)
+                  </button>
+                  <button
+                    type="button"
+                    className={rentalMode === "KEY_EXCHANGE" ? "is-active" : ""}
+                    onClick={() => setRentalMode("KEY_EXCHANGE")}
+                  >
+                    Key exchange (meet driver)
+                  </button>
+                </div>
+                <label className="estimator-days-slider">
+                  <span>
+                    Days shared per month: <strong>{sharedDays} days</strong>
+                  </span>
+                  <input
+                    type="range"
+                    min="4"
+                    max="26"
+                    value={sharedDays}
+                    onChange={(e) => setSharedDays(Number(e.target.value))}
+                  />
+                </label>
+              </div>
+
+              <div className="earnings-output">
+                <div>
+                  <span>
+                    {make} {model} ({year}) near {nearAddress || "Istanbul"}
+                  </span>
+                  <strong>{formatCurrency(grossMonthly)}</strong>
+                </div>
+                <div>
+                  <span>Platform &amp; insurance fee (15%)</span>
+                  <strong>−{formatCurrency(platformFee)}</strong>
+                </div>
+                <div className="earnings-net">
+                  <span>Estimated monthly payout</span>
+                  <strong>{formatCurrency(netMonthly)}</strong>
+                </div>
+                <a className="button button-lime" href="#vehicles">
+                  List my car
+                </a>
+              </div>
             </div>
-            <div>
-              <span>Platform &amp; insurance fee (15%)</span>
-              <strong>-{formatCurrency(platformFee)}</strong>
-            </div>
-            <div className="earnings-net">
-              <span>Estimated monthly payout</span>
-              <strong>{formatCurrency(netMonthly)}</strong>
-            </div>
-          </div>
+          )}
         </div>
       </section>
     </>

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { filterVehicles, vehicles } from "../../../../../lib/vehicles";
+import { getActiveManagedVehicles } from "../../../../../lib/admin-store";
+import { filterVehicles } from "../../../../../lib/vehicles";
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
@@ -31,7 +32,7 @@ export async function GET(request: Request) {
   const coordinates =
     Number.isFinite(lat) && Number.isFinite(lng) ? { lat, lng } : undefined;
 
-  const result = filterVehicles(vehicles, {
+  const result = filterVehicles(getActiveManagedVehicles(), {
     location,
     category,
     accessMode,

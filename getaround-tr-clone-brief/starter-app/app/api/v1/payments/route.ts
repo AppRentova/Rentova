@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { appendAuditLog, getAdminStore } from "../../../../lib/admin-store";
 import { paymentRequestSchema } from "../../../../lib/validation";
 
 type PaymentResult = {
@@ -60,6 +61,21 @@ export async function POST(request: Request) {
       idempotencyKey: key,
     };
     paymentIdempotencyStore.set(key, payment);
+
+    const store = getAdminStore();
+    const relatedBooking = store.bookings.find((b) => b.id === parsed.data.bookingId);
+    store.payments.unshift({
+      id: payment.id,
+      bookingId: payment.bookingId,
+      amount: payment.amount,
+      depositHold: relatedBooking?.depositAmount ?? 3000,
+      currency: payment.currency,
+      status: "AUTHORIZED",
+      provider: "mock",
+      createdAt: new Date().toISOString(),
+    });
+    appendAuditLog("PAYMENT_AUTHORIZED", payment.id, `${payment.amount} TRY`);
+
     return NextResponse.json({ data: payment });
   }
 

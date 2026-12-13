@@ -3,6 +3,17 @@ import { distanceInKilometers, formatDistance, parseCoordinates, type Coordinate
 export type VehicleCategory = "city" | "suv" | "family" | "electric" | "commercial";
 export type AccessMode = "CONNECT" | "KEY_EXCHANGE";
 
+export type VehicleReview = {
+  id: string;
+  author: string;
+  date: string;
+  rating: number;
+  tripSummary: string;
+  comment: string;
+  tags: string[];
+  hidden?: boolean;
+};
+
 export type Vehicle = {
   id: string;
   name: string;
@@ -10,13 +21,17 @@ export type Vehicle = {
   city: string;
   category: VehicleCategory;
   accessMode: AccessMode;
+  reservedParking: boolean;
   year: number;
   mileage: number;
+  mileageRange: string;
   image: string;
+  images: string[];
   dailyPrice: number;
   hourlyPrice: number;
   deposit: number;
   includedKmPerDay: number;
+  freeCancellationHours: number;
   minAge: number;
   minLicenseYears: number;
   rating: number;
@@ -27,10 +42,47 @@ export type Vehicle = {
   seats: number;
   instantBook: boolean;
   ownerName: string;
+  isProOwner: boolean;
+  ownerProgram?: string;
+  ownerRating: number;
+  ownerReviewsCount: number;
   pickupNote: string;
+  description: string;
+  equipment: string[];
   rules: { smoking: boolean; pets: boolean; abroad: boolean };
+  reviews: VehicleReview[];
   location: Coordinates;
 };
+
+const BASE_REVIEWS: VehicleReview[] = [
+  {
+    id: "rev_1",
+    author: "Elif P.",
+    date: "3 Nov 2026",
+    rating: 5,
+    tripSummary: "9-hour rental in November 2026",
+    comment: "Clean car, smooth contactless unlock and clear parking instructions on return.",
+    tags: ["Clear instructions", "Clean car", "Matched the listing", "Car in good condition"],
+  },
+  {
+    id: "rev_2",
+    author: "Can K.",
+    date: "21 Oct 2026",
+    rating: 5,
+    tripSummary: "2-day rental in October 2026",
+    comment: "Fuel efficient in city traffic and easy pickup right on schedule.",
+    tags: ["Clean car", "Car in good condition"],
+  },
+  {
+    id: "rev_3",
+    author: "Merve T.",
+    date: "12 Oct 2026",
+    rating: 4,
+    tripSummary: "1-day rental in October 2026",
+    comment: "Great vehicle condition, check-in photo flow took under two minutes.",
+    tags: ["Clear instructions", "Matched the listing"],
+  },
+];
 
 export const vehicles: Vehicle[] = [
   {
@@ -40,13 +92,17 @@ export const vehicles: Vehicle[] = [
     city: "Istanbul",
     category: "city",
     accessMode: "CONNECT",
+    reservedParking: true,
     year: 2024,
     mileage: 24500,
+    mileageRange: "0-50,000 km",
     image: "/vehicles/car-one.png",
+    images: ["/vehicles/car-one.png", "/vehicles/car-two.png", "/vehicles/car-three.png"],
     dailyPrice: 1250,
     hourlyPrice: 145,
     deposit: 3000,
     includedKmPerDay: 250,
+    freeCancellationHours: 48,
     minAge: 21,
     minLicenseYears: 1,
     rating: 4.9,
@@ -57,8 +113,15 @@ export const vehicles: Vehicle[] = [
     seats: 5,
     instantBook: true,
     ownerName: "Mert K.",
+    isProOwner: false,
+    ownerRating: 4.9,
+    ownerReviewsCount: 64,
     pickupNote: "Caferağa Mah., Moda Cad. No: 42 (unlocked via Rentova Connect)",
+    description:
+      "Non-smoking compact hatchback inspected and cleaned regularly. Ideal for Kadıköy city errands and weekend trips across Istanbul with smooth automatic transmission, Apple CarPlay and dedicated return parking.",
+    equipment: ["Cruise control", "Bluetooth audio", "GPS", "Air conditioning", "Apple CarPlay", "Android Auto"],
     rules: { smoking: false, pets: false, abroad: false },
+    reviews: BASE_REVIEWS,
     location: { lat: 40.9906, lng: 29.0271 },
   },
   {
@@ -68,13 +131,17 @@ export const vehicles: Vehicle[] = [
     city: "Istanbul",
     category: "suv",
     accessMode: "CONNECT",
+    reservedParking: true,
     year: 2024,
     mileage: 18200,
+    mileageRange: "0-50,000 km",
     image: "/vehicles/car-two.png",
+    images: ["/vehicles/car-two.png", "/vehicles/car-three.png", "/vehicles/car-one.png"],
     dailyPrice: 1480,
     hourlyPrice: 175,
     deposit: 3500,
     includedKmPerDay: 250,
+    freeCancellationHours: 48,
     minAge: 23,
     minLicenseYears: 2,
     rating: 4.8,
@@ -84,9 +151,17 @@ export const vehicles: Vehicle[] = [
     fuel: "Hybrid",
     seats: 5,
     instantBook: true,
-    ownerName: "Selin A.",
+    ownerName: "Selin Mobility",
+    isProOwner: true,
+    ownerProgram: "Rentova Partner Fleet",
+    ownerRating: 4.8,
+    ownerReviewsCount: 412,
     pickupNote: "Sinanpaşa Mah., Ihlamurdere Cad. No: 18 (keys in glovebox)",
+    description:
+      "Spacious hybrid crossover maintained on a professional schedule. Low fuel consumption in urban traffic, spacious trunk for weekend luggage, and reserved parking spot in Beşiktaş.",
+    equipment: ["Cruise control", "Bluetooth audio", "GPS", "Air conditioning", "Apple CarPlay", "Android Auto"],
     rules: { smoking: false, pets: true, abroad: false },
+    reviews: BASE_REVIEWS,
     location: { lat: 41.0433, lng: 29.0094 },
   },
   {
@@ -96,13 +171,17 @@ export const vehicles: Vehicle[] = [
     city: "Istanbul",
     category: "family",
     accessMode: "KEY_EXCHANGE",
+    reservedParking: false,
     year: 2023,
     mileage: 31400,
+    mileageRange: "0-50,000 km",
     image: "/vehicles/car-three.png",
+    images: ["/vehicles/car-three.png", "/vehicles/car-two.png", "/vehicles/car-one.png"],
     dailyPrice: 2100,
     hourlyPrice: 240,
     deposit: 5000,
     includedKmPerDay: 200,
+    freeCancellationHours: 48,
     minAge: 25,
     minLicenseYears: 3,
     rating: 4.9,
@@ -113,8 +192,15 @@ export const vehicles: Vehicle[] = [
     seats: 5,
     instantBook: false,
     ownerName: "Kerem Y.",
+    isProOwner: false,
+    ownerRating: 4.9,
+    ownerReviewsCount: 34,
     pickupNote: "Barbaros Mah., Watergarden West Gate (meet owner with physical licence)",
+    description:
+      "Well-kept executive sedan for business travel or highway journeys. Handed over in person at Watergarden West Gate after quick physical driving licence inspection.",
+    equipment: ["Cruise control", "Bluetooth audio", "GPS", "Air conditioning", "Apple CarPlay"],
     rules: { smoking: false, pets: false, abroad: false },
+    reviews: BASE_REVIEWS,
     location: { lat: 40.9923, lng: 29.1244 },
   },
   {
@@ -124,13 +210,17 @@ export const vehicles: Vehicle[] = [
     city: "Istanbul",
     category: "city",
     accessMode: "CONNECT",
+    reservedParking: false,
     year: 2023,
     mileage: 41200,
+    mileageRange: "0-50,000 km",
     image: "/vehicles/car-one.png",
+    images: ["/vehicles/car-one.png", "/vehicles/car-three.png", "/vehicles/car-two.png"],
     dailyPrice: 1180,
     hourlyPrice: 135,
     deposit: 2500,
     includedKmPerDay: 300,
+    freeCancellationHours: 48,
     minAge: 21,
     minLicenseYears: 1,
     rating: 4.7,
@@ -141,8 +231,15 @@ export const vehicles: Vehicle[] = [
     seats: 5,
     instantBook: true,
     ownerName: "Burak T.",
+    isProOwner: false,
+    ownerRating: 4.7,
+    ownerReviewsCount: 51,
     pickupNote: "Mimar Sinan Mah., Hakimiyeti Milliye Cad. (keyless 24/7 pickup)",
+    description:
+      "Economical manual hatchback with generous 300 km daily allowance and 24/7 keyless Rentova Connect access near Üsküdar Marmaray.",
+    equipment: ["Bluetooth audio", "Air conditioning", "USB-C fast charge"],
     rules: { smoking: false, pets: true, abroad: false },
+    reviews: BASE_REVIEWS,
     location: { lat: 41.0264, lng: 29.0153 },
   },
   {
@@ -152,13 +249,17 @@ export const vehicles: Vehicle[] = [
     city: "Istanbul",
     category: "city",
     accessMode: "CONNECT",
+    reservedParking: true,
     year: 2024,
     mileage: 19800,
+    mileageRange: "0-50,000 km",
     image: "/vehicles/car-two.png",
+    images: ["/vehicles/car-two.png", "/vehicles/car-one.png", "/vehicles/car-three.png"],
     dailyPrice: 1320,
     hourlyPrice: 155,
     deposit: 3000,
     includedKmPerDay: 250,
+    freeCancellationHours: 48,
     minAge: 21,
     minLicenseYears: 1,
     rating: 4.8,
@@ -169,8 +270,15 @@ export const vehicles: Vehicle[] = [
     seats: 5,
     instantBook: true,
     ownerName: "Deniz E.",
+    isProOwner: false,
+    ownerRating: 4.8,
+    ownerReviewsCount: 47,
     pickupNote: "Halaskargazi Cad. No: 112 (Rentova Connect smartphone unlock)",
+    description:
+      "Nimble city hatchback with rear camera, Apple CarPlay and dedicated garage return spot in Şişli.",
+    equipment: ["Cruise control", "Bluetooth audio", "Air conditioning", "Apple CarPlay", "Android Auto"],
     rules: { smoking: false, pets: false, abroad: false },
+    reviews: BASE_REVIEWS,
     location: { lat: 41.0602, lng: 28.9877 },
   },
   {
@@ -180,13 +288,17 @@ export const vehicles: Vehicle[] = [
     city: "Istanbul",
     category: "suv",
     accessMode: "KEY_EXCHANGE",
+    reservedParking: true,
     year: 2024,
     mileage: 14900,
+    mileageRange: "0-50,000 km",
     image: "/vehicles/car-three.png",
+    images: ["/vehicles/car-three.png", "/vehicles/car-one.png", "/vehicles/car-two.png"],
     dailyPrice: 2350,
     hourlyPrice: 265,
     deposit: 5500,
     includedKmPerDay: 200,
+    freeCancellationHours: 48,
     minAge: 25,
     minLicenseYears: 3,
     rating: 4.9,
@@ -197,8 +309,15 @@ export const vehicles: Vehicle[] = [
     seats: 5,
     instantBook: false,
     ownerName: "Emre S.",
+    isProOwner: false,
+    ownerRating: 4.9,
+    ownerReviewsCount: 28,
     pickupNote: "Ataköy 7-8-9. Kısım (owner handover or Marmaray station delivery)",
+    description:
+      "Premium hybrid SUV with adaptive cruise control, safety suite and flexible Bakırköy Marmaray hand-off.",
+    equipment: ["Cruise control", "Bluetooth audio", "GPS", "Air conditioning", "Apple CarPlay", "Android Auto"],
     rules: { smoking: false, pets: false, abroad: false },
+    reviews: BASE_REVIEWS,
     location: { lat: 40.9819, lng: 28.8721 },
   },
   {
@@ -208,13 +327,17 @@ export const vehicles: Vehicle[] = [
     city: "Istanbul",
     category: "family",
     accessMode: "CONNECT",
+    reservedParking: false,
     year: 2023,
     mileage: 36100,
+    mileageRange: "0-50,000 km",
     image: "/vehicles/car-one.png",
+    images: ["/vehicles/car-one.png", "/vehicles/car-two.png", "/vehicles/car-three.png"],
     dailyPrice: 1410,
     hourlyPrice: 165,
     deposit: 3000,
     includedKmPerDay: 250,
+    freeCancellationHours: 48,
     minAge: 21,
     minLicenseYears: 2,
     rating: 4.6,
@@ -225,8 +348,15 @@ export const vehicles: Vehicle[] = [
     seats: 5,
     instantBook: true,
     ownerName: "Okan B.",
+    isProOwner: false,
+    ownerRating: 4.6,
+    ownerReviewsCount: 26,
     pickupNote: "Merkez Mah., Cendere Cad. No: 29 (24/7 keyless pickup)",
+    description:
+      "Comfortable family sedan with large luggage capacity, ideal for airport runs and weekend road trips.",
+    equipment: ["Cruise control", "Bluetooth audio", "Air conditioning", "Android Auto"],
     rules: { smoking: false, pets: true, abroad: false },
+    reviews: BASE_REVIEWS,
     location: { lat: 41.0811, lng: 28.9722 },
   },
   {
@@ -236,13 +366,17 @@ export const vehicles: Vehicle[] = [
     city: "Istanbul",
     category: "commercial",
     accessMode: "CONNECT",
+    reservedParking: true,
     year: 2024,
-    mileage: 27400,
+    mileage: 54200,
+    mileageRange: "50-100,000 km",
     image: "/vehicles/car-two.png",
+    images: ["/vehicles/car-two.png", "/vehicles/car-three.png", "/vehicles/car-one.png"],
     dailyPrice: 1290,
     hourlyPrice: 148,
     deposit: 2800,
     includedKmPerDay: 300,
+    freeCancellationHours: 48,
     minAge: 21,
     minLicenseYears: 1,
     rating: 4.8,
@@ -252,9 +386,17 @@ export const vehicles: Vehicle[] = [
     fuel: "Hybrid",
     seats: 5,
     instantBook: true,
-    ownerName: "Yıldız Filo",
+    ownerName: "Yıldız Filo A.Ş.",
+    isProOwner: true,
+    ownerProgram: "Rentova Partner Fleet",
+    ownerRating: 4.8,
+    ownerReviewsCount: 1290,
     pickupNote: "Vatan Cad., Aksaray Metro exit (fleet Rentova Connect zone)",
+    description:
+      "Fleet-serviced hybrid compact with 300 km daily allowance, inspected and sanitized multiple times per week.",
+    equipment: ["Cruise control", "Bluetooth audio", "GPS", "Air conditioning", "Apple CarPlay", "Android Auto"],
     rules: { smoking: false, pets: false, abroad: false },
+    reviews: BASE_REVIEWS,
     location: { lat: 41.0186, lng: 28.9497 },
   },
   {
@@ -264,13 +406,17 @@ export const vehicles: Vehicle[] = [
     city: "Istanbul",
     category: "suv",
     accessMode: "KEY_EXCHANGE",
+    reservedParking: false,
     year: 2023,
     mileage: 28900,
+    mileageRange: "0-50,000 km",
     image: "/vehicles/car-three.png",
+    images: ["/vehicles/car-three.png", "/vehicles/car-two.png", "/vehicles/car-one.png"],
     dailyPrice: 1720,
     hourlyPrice: 198,
     deposit: 4000,
     includedKmPerDay: 250,
+    freeCancellationHours: 48,
     minAge: 23,
     minLicenseYears: 2,
     rating: 4.7,
@@ -281,8 +427,15 @@ export const vehicles: Vehicle[] = [
     seats: 5,
     instantBook: false,
     ownerName: "Caner D.",
+    isProOwner: false,
+    ownerRating: 4.7,
+    ownerReviewsCount: 21,
     pickupNote: "Cihangir Mah., Sıraselviler Cad. (in-person key exchange)",
+    description:
+      "Elevated compact SUV in central Beyoğlu with panoramic visibility and modern cockpit.",
+    equipment: ["Cruise control", "Bluetooth audio", "Air conditioning", "Apple CarPlay"],
     rules: { smoking: false, pets: false, abroad: false },
+    reviews: BASE_REVIEWS,
     location: { lat: 41.0351, lng: 28.9744 },
   },
   {
@@ -292,13 +445,17 @@ export const vehicles: Vehicle[] = [
     city: "Istanbul",
     category: "electric",
     accessMode: "CONNECT",
+    reservedParking: true,
     year: 2025,
     mileage: 9800,
+    mileageRange: "0-50,000 km",
     image: "/vehicles/car-two.png",
+    images: ["/vehicles/car-two.png", "/vehicles/car-three.png", "/vehicles/car-one.png"],
     dailyPrice: 2480,
     hourlyPrice: 285,
     deposit: 6000,
     includedKmPerDay: 250,
+    freeCancellationHours: 48,
     minAge: 25,
     minLicenseYears: 2,
     rating: 5.0,
@@ -309,8 +466,16 @@ export const vehicles: Vehicle[] = [
     seats: 5,
     instantBook: true,
     ownerName: "Zeynep M.",
+    isProOwner: true,
+    ownerProgram: "Rentova EV Fleet",
+    ownerRating: 5.0,
+    ownerReviewsCount: 84,
     pickupNote: "Bağdat Cad., Küçükyalı (app unlock + supercharger card inside)",
+    description:
+      "All-electric Model 3 with Autopilot cruise assist, built-in navigation and reserved charging bay in Maltepe.",
+    equipment: ["Cruise control", "Bluetooth audio", "GPS", "Air conditioning"],
     rules: { smoking: false, pets: false, abroad: false },
+    reviews: BASE_REVIEWS,
     location: { lat: 40.9357, lng: 29.1551 },
   },
 ];

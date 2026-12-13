@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { appendAuditLog, getAdminStore } from "../../../../lib/admin-store";
 
 const claimSchema = z.object({
   tripId: z.string().min(1),
@@ -9,17 +10,11 @@ const claimSchema = z.object({
   closeupPhotoName: z.string().trim().min(1, "Close-up detail photo is required"),
 });
 
-type StoredClaim = z.infer<typeof claimSchema> & {
-  id: string;
-  status: "OPEN";
-  deadlineNote: string;
-  createdAt: string;
-};
-
-const claimsStore: StoredClaim[] = [];
-
 export async function GET() {
-  return NextResponse.json({ data: claimsStore, meta: { provider: "mock" } });
+  return NextResponse.json({
+    data: getAdminStore().claims,
+    meta: { provider: "mock" },
+  });
 }
 
 export async function POST(request: Request) {
@@ -41,14 +36,21 @@ export async function POST(request: Request) {
     );
   }
 
-  const claim: StoredClaim = {
+  const store = getAdminStore();
+  const claim = {
     id: `clm_${crypto.randomUUID().slice(0, 8)}`,
     ...parsed.data,
-    status: "OPEN",
+    status: "OPEN" as const,
     deadlineNote: "Logged within 5-business-day incident reporting window.",
     createdAt: new Date().toISOString(),
   };
-  claimsStore.unshift(claim);
+  store.claims.unshift(claim);
+  store.queueCases.unshift({
+    ref: claim.id,
+    label: `${claim.reportedBy} claim: ${claim.description.slice(0, 48)}`,
+    status: "Open",
+  });
+  appendAuditLog("CLAIM_OPENED", claim.id, claim.reportedBy);
 
   return NextResponse.json({ data: claim }, { status: 201 });
 }

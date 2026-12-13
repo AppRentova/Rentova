@@ -19,6 +19,9 @@ export const bookingSchema = z
     endsAt: z.coerce.date(),
     protectionPlan: z.enum(["STANDARD", "PLUS", "PREMIUM"]),
     additionalDriver: z.boolean().default(false),
+    extraMileageKm: z.number().int().min(0).max(5000).default(0),
+    promoCode: z.string().trim().max(32).optional(),
+    driverName: z.string().trim().min(2).max(120).optional(),
     idempotencyKey: z.string().uuid(),
   })
   .refine((v) => v.endsAt > v.startsAt, {
