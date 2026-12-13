@@ -2,11 +2,11 @@
 
 import { ChevronRight, Edit, FileText, Image, MapPin, ShieldCheck, Upload, X, Plus } from "lucide-react";
 import { useState, useCallback } from "react";
-import { createEmptyDraft, LISTING_STEPS, type ListingStep, type ListedVehicleDraft, type ListingPhoto, type ListingDocument, saveListingDraft, loadListingDrafts, getListingProgress, REQUIRED_PHOTO_TYPES, PHOTO_TYPE_LABELS, DOCUMENT_TYPE_LABELS, VEHICLE_CATEGORIES, FUEL_TYPE_LABELS, TRANSMISSION_LABELS } from "../lib/owner-listing";
+import { createEmptyDraft, LISTING_STEPS, type ListingStep, type ListedVehicleDraft, type ListingPhoto, type ListingDocument, type VehicleCategory, type AccessMode, type TransmissionType, saveListingDraft, loadListingDrafts, getListingProgress, REQUIRED_PHOTO_TYPES, PHOTO_TYPE_LABELS, DOCUMENT_TYPE_LABELS, VEHICLE_CATEGORIES, FUEL_TYPE_LABELS, TRANSMISSION_LABELS } from "../lib/owner-listing";
 import { listingDetailsSchema, listingPricingSchema, listingAvailabilitySchema, listingDocumentsSchema } from "../lib/owner-listing";
 import { formatCurrency } from "../lib/i18n";
 
-const STEP_ICONS: Record<ListingStep, any> = {
+const STEP_ICONS: Record<ListingStep, React.ElementType> = {
   details: Edit,
   photos: Image,
   pricing: FileText,
@@ -339,7 +339,7 @@ function DetailsStep({ draft, updateDraft }: { draft: ListedVehicleDraft; update
         </div>
         <div className="form-field">
           <label>Category</label>
-          <select value={category} onChange={(e) => setCategory(e.target.value as any)}>
+          <select value={category} onChange={(e) => setCategory(e.target.value as never)}>
             {(Object.entries(VEHICLE_CATEGORIES) as [string, { label: string; icon: string }][]).map(([key, val]) => (
               <option key={key} value={key}>{val.label}</option>
             ))}
@@ -359,7 +359,7 @@ function DetailsStep({ draft, updateDraft }: { draft: ListedVehicleDraft; update
         </div>
         <div className="form-field">
           <label>Fuel type <span className="required">*</span></label>
-          <select value={fuel} onChange={(e) => setFuel(e.target.value as any)} required>
+          <select value={fuel} onChange={(e) => setFuel(e.target.value as never)} required>
             {(Object.entries(FUEL_TYPE_LABELS) as [string, string][]).map(([key, val]) => (
               <option key={key} value={key}>{val}</option>
             ))}
@@ -367,7 +367,7 @@ function DetailsStep({ draft, updateDraft }: { draft: ListedVehicleDraft; update
         </div>
         <div className="form-field">
           <label>Transmission <span className="required">*</span></label>
-          <select value={transmission} onChange={(e) => setTransmission(e.target.value as any)} required>
+          <select value={transmission} onChange={(e) => setTransmission(e.target.value as never)} required>
             {(Object.entries(TRANSMISSION_LABELS) as [string, string][]).map(([key, val]) => (
               <option key={key} value={key}>{val}</option>
             ))}
@@ -542,7 +542,7 @@ function AvailabilityStep({ draft, updateDraft }: { draft: ListedVehicleDraft; u
         </div>
         <div className="form-field">
           <label>Access mode <span className="required">*</span></label>
-          <select value={accessMode} onChange={(e) => setAccessMode(e.target.value as any)} required>
+          <select value={accessMode} onChange={(e) => setAccessMode(e.target.value as never)} required>
             <option value="CONNECT">Rentova Connect (keyless - 24/7 smartphone unlock)</option>
             <option value="KEY_EXCHANGE">Key exchange (meet the renter)</option>
           </select>
@@ -657,7 +657,7 @@ function ReviewStep({ draft, updateDraft, onSubmit, submitting, submitStatus }: 
           <li>Photos show all required angles clearly</li>
           <li>Documents are valid and legible</li>
           <li>Pricing is competitive for your area</li>
-          <li>Description accurately reflects the car's condition</li>
+          <li>Description accurately reflects the car&apos;s condition</li>
         </ul>
       </div>
 

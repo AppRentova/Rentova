@@ -76,7 +76,7 @@ export async function POST(request: Request) {
     updatedAt: new Date().toISOString(),
   };
 
-  store.vehicles.push(vehicleRecord as any);
+  store.vehicles.push(vehicleRecord as never);
   appendAuditLog("VEHICLE_LISTING_SUBMITTED", vehicleRecord.id, `${data.make} ${data.model} · ${data.city}, ${data.district}`);
 
   return NextResponse.json(
