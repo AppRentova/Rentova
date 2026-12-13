@@ -6,15 +6,20 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          DEFAULT: "#0F766E",
-          dark: "#115E59",
-          accent: "#F59E0B"
-        }
-      }
-    }
+          DEFAULT: "#510f84",
+          purple: "#8c01de",
+          aubergine: "#19092a",
+          lime: "#e4fc56",
+          ink: "#302652",
+          paper: "#f4f3f8",
+        },
+      },
+      borderRadius: {
+        DEFAULT: "5px",
+      },
+    },
   },
-  plugins: []
+  plugins: [],
 };
 
 export default config;
-

@@ -11,7 +11,7 @@ export function SearchResultCard({ vehicle, active, priority, onActive }: { vehi
     <Image src={vehicle.image} alt={`${vehicle.name} in ${vehicle.district}`} width={220} height={150} sizes="(max-width: 760px) 42vw, 170px" priority={priority} quality={72} />
     <div className="search-result-copy">
       <div><h2>{vehicle.name}</h2><span><Star aria-hidden="true" /> {vehicle.rating}</span></div>
-      <p>{vehicle.transmission} · {vehicle.fuel}</p>
+      <p>{vehicle.transmission} · {vehicle.fuel} · {vehicle.accessMode === "CONNECT" ? "Rentova Connect" : "Key exchange"}</p>
       <small><MapPin aria-hidden="true" /> {vehicle.distance} from search</small>
       <strong>From {formatCurrency(vehicle.hourlyPrice)} / hour <span>· {formatCurrency(vehicle.dailyPrice)} / day</span></strong>
     </div>

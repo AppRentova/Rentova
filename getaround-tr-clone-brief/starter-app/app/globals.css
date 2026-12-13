@@ -54,3 +54,103 @@
 @media(max-width:560px){.location-input-wrap input{padding-right:52px}.location-input-wrap button{width:42px;justify-content:center}.location-input-wrap button span{display:none}.profile-heading{grid-template-columns:58px 1fr}.profile-avatar{width:58px;height:58px}.profile-signout{grid-column:1/-1}.profile-details dl>div{grid-template-columns:1fr;gap:5px}}
 
 .oauth-button{width:100%;height:50px;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid #bbb5c5;border-radius:var(--radius);background:white;color:var(--ink);font-weight:800;cursor:pointer}.oauth-button:hover{border-color:var(--purple);background:#faf6fc}.oauth-button:disabled{cursor:wait;opacity:.65}.google-mark{font-size:1.1rem;font-weight:900;color:#4285f4}.auth-divider{display:flex;align-items:center;gap:12px;margin:20px 0;color:var(--muted);font-size:.72rem}.auth-divider:before,.auth-divider:after{content:"";height:1px;flex:1;background:var(--line)}
+
+/* Interactive search filters */
+.search-filter-bar button.is-selected{border-color:var(--purple);background:#f5ebfc;color:var(--violet)}
+.filter-reset-inline{border-color:transparent!important;color:var(--purple)!important;text-decoration:underline}
+.filter-popover{z-index:1150;min-width:200px;padding:10px;border:1px solid var(--line);border-radius:var(--radius);background:white;box-shadow:var(--shadow)}
+.filter-popover-wide{min-width:290px;padding:16px}
+.filter-popover-options{display:grid;gap:4px}
+.filter-popover-options button{min-height:38px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;border:0;border-radius:var(--radius);background:transparent;color:var(--ink);font-size:.84rem;font-weight:700;text-align:left;cursor:pointer}
+.filter-popover-options button:hover,.filter-popover-options button.is-active{background:#f2e4fb;color:var(--violet)}
+.filter-popover-grid{display:grid;gap:14px}
+.filter-popover-grid label{display:grid;gap:6px;font-size:.76rem;font-weight:800;color:var(--ink)}
+.filter-popover-grid select,.filter-popover-grid input{height:40px;padding:0 10px;border:1px solid #c8c4d0;border-radius:var(--radius);background:white;color:var(--ink)}
+.filter-popover-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}
+.filter-clear-btn{border:0;background:none;color:var(--muted);font-size:.8rem;font-weight:750;cursor:pointer}
+.filter-clear-btn:hover{color:var(--violet)}
+
+/* Booking flow & details */
+.detail-rules{margin-top:12px;color:var(--muted);font-size:.92rem}
+.booking-layout{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:start}
+.booking-controls{display:grid;grid-template-columns:1fr 180px;gap:14px;margin-top:14px}
+.booking-controls label{display:grid;gap:6px;font-size:.78rem;font-weight:800}
+.booking-controls select{height:46px;padding:0 12px;border:1px solid #c8c4d0;border-radius:var(--radius);background:white;color:var(--ink)}
+.booking-radio-line{cursor:pointer;gap:12px}
+.booking-radio-line input{accent-color:var(--purple)}
+.booking-kyc-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
+.booking-kyc-row p{margin:0;color:var(--muted)}
+.booking-note{display:flex;align-items:center;gap:8px;margin-top:16px;color:var(--muted);font-size:.82rem}
+.booking-confirmation{max-width:680px;position:static}
+.booking-confirmed-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:var(--radius);background:var(--lime);color:var(--aubergine);margin-bottom:14px;text-transform:capitalize}
+.booking-confirm-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+
+/* Owner, Admin & Profile enhancements */
+.owner-draft-actions{display:flex;align-items:center;gap:10px}
+.owner-draft-delete{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:var(--radius);background:white;color:var(--muted);cursor:pointer}
+.owner-draft-delete:hover{border-color:var(--danger);color:var(--danger)}
+.admin-actions-cell{display:flex;gap:8px}
+.admin-action-btn{min-height:32px;padding:0 12px;border:1px solid var(--line);border-radius:var(--radius);background:white;color:var(--ink);font-size:.76rem;font-weight:750;cursor:pointer}
+.admin-action-btn.approve:hover{border-color:var(--violet);background:#f2e4fb;color:var(--violet)}
+.admin-action-btn.reject:hover{border-color:var(--danger);color:var(--danger)}
+.profile-quick-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.mobile-locale-button{min-height:44px;padding:10px 12px;text-align:left;font-weight:700;border-radius:var(--radius)}
+.mobile-locale-button:hover{background:var(--paper)}
+
+@media(max-width:900px){.booking-layout,.booking-controls{grid-template-columns:1fr}}
+
+/* Vehicle access badges, KYC checklist, Trips lifecycle, Trust & Owner tools */
+.detail-badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.detail-badge{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:var(--radius);background:#f2e4fb;color:var(--violet);font-size:.8rem;font-weight:800}
+.detail-rules-list{margin:12px 0 0;padding-left:20px;color:var(--muted);display:grid;gap:6px}
+.inline-trust-link{color:var(--purple);font-weight:800;text-decoration:underline}
+.booking-access-banner{margin-top:18px;padding:14px;display:flex;align-items:flex-start;gap:12px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper)}
+.booking-access-banner svg{color:var(--purple);flex-shrink:0;margin-top:2px}
+.booking-access-banner p{margin:4px 0 0;color:var(--muted);font-size:.86rem}
+.booking-subcopy{margin:6px 0 12px;color:var(--muted);font-size:.86rem}
+.kyc-checklist{display:grid;gap:8px;margin:10px 0 14px}
+.kyc-checklist label,.walkaround-item{display:flex;align-items:center;gap:9px;font-size:.88rem;font-weight:650;cursor:pointer}
+.kyc-checklist input,.walkaround-item input{width:17px;height:17px;accent-color:var(--purple)}
+
+.trips-shell{display:grid;grid-template-columns:280px 1fr;gap:24px;align-items:start}
+.trips-sidebar{display:grid;gap:10px;background:white;padding:18px;border-radius:var(--radius)}
+.trips-sidebar h2{margin:0 0 6px;font-size:1.15rem}
+.trip-selector{padding:12px;display:grid;gap:4px;border:1px solid var(--line);border-radius:var(--radius);background:white;color:var(--ink);text-align:left;cursor:pointer}
+.trip-selector.is-active{border-color:var(--purple);background:#f5ebfc}
+.trip-selector span{color:var(--muted);font-size:.78rem}
+.trip-header-row{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:16px}
+.trip-stage-pill{display:inline-block;margin-bottom:8px;padding:4px 10px;border-radius:var(--radius);background:var(--lime);color:var(--aubergine);font-size:.72rem;font-weight:850}
+.trip-stage-form{margin-top:24px;padding-top:22px;border-top:1px solid var(--line);display:grid;gap:12px}
+.trip-stage-form h3,.trip-stage-form h4{margin:0;display:flex;align-items:center;gap:8px}
+.trip-stage-form p{margin:0;color:var(--muted);font-size:.9rem}
+.walkaround-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.trip-inputs-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.trip-inputs-row label,.trip-full-field{display:grid;gap:6px;font-size:.78rem;font-weight:800}
+.trip-inputs-row input,.trip-inputs-row select,.trip-full-field input,.owner-vehicle-form select{height:44px;padding:0 11px;border:1px solid #c8c4d0;border-radius:var(--radius);background:white;color:var(--ink)}
+
+.owner-docs-row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:18px;padding:6px 0}
+.availability-pills{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.availability-pill{padding:12px 10px;display:grid;gap:4px;border:1px solid var(--line);border-radius:var(--radius);background:white;color:var(--ink);text-align:center;cursor:pointer}
+.availability-pill.is-open{border-color:var(--purple);background:#f8f3fc}
+.availability-pill.is-blocked{background:#f1eff5;color:var(--muted);opacity:.78}
+.availability-pill span{font-size:.74rem;font-weight:700}
+.owner-claim-bar{margin-top:24px;padding:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:white;border:1px solid var(--line);border-radius:var(--radius)}
+.owner-claim-bar p{margin:4px 0 0;color:var(--muted);font-size:.86rem}
+
+.earnings-calculator{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;padding:24px;background:white;border-radius:var(--radius)}
+.earnings-inputs{display:grid;gap:14px}
+.earnings-inputs label{display:grid;gap:6px;font-size:.78rem;font-weight:800}
+.earnings-inputs select{height:44px;padding:0 11px;border:1px solid #c8c4d0;border-radius:var(--radius);background:white;color:var(--ink)}
+.earnings-inputs input[type="range"]{accent-color:var(--purple)}
+.earnings-output{padding:20px;display:grid;gap:14px;align-content:center;background:var(--aubergine);color:white;border-radius:var(--radius)}
+.earnings-output>div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.earnings-output span{color:#c9c0d1;font-size:.86rem}
+.earnings-net{padding-top:14px;border-top:1px solid #453255;font-size:1.12rem;color:var(--lime)}
+.earnings-net span{color:var(--lime);font-weight:800}
+
+.trust-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.trust-grid article svg{color:var(--purple);width:26px;height:26px;margin-bottom:10px}
+.trust-grid h2{margin:0 0 8px;font-size:1.18rem}
+.trust-grid p{margin:0;color:var(--muted);font-size:.92rem}
+
+@media(max-width:900px){.trips-shell,.earnings-calculator,.trust-grid,.trip-inputs-row,.walkaround-grid{grid-template-columns:1fr}.availability-pills{grid-template-columns:repeat(4,minmax(0,1fr))}}

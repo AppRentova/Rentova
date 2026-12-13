@@ -8,7 +8,7 @@ import type { Vehicle } from "../lib/vehicles";
 
 const VehicleMap = dynamic(() => import("./vehicle-map").then((module) => module.VehicleMap), {
   ssr: false,
-  loading: () => <div className="map-loading" role="status" aria-live="polite"><MapPin aria-hidden="true" /><span>Loading map…</span></div>,
+  loading: () => <div className="map-loading" aria-live="polite"><MapPin aria-hidden="true" /><span>Loading map…</span></div>,
 });
 
 export function VehicleMapShell({ vehicles, activeId, onActive, visible, userLocation }: { vehicles: Vehicle[]; activeId: string | null; onActive: (id: string) => void; visible: boolean; userLocation: Coordinates | null }) {

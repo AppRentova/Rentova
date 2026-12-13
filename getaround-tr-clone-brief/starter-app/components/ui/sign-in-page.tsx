@@ -3,7 +3,7 @@ import { ArrowLeft, Eye, EyeOff } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { siteUrl, supabase } from "../../lib/supabase";
 
 export function LoginPage() {
@@ -12,6 +12,14 @@ export function LoginPage() {
   const [message, setMessage] = useState("");
   const [oauthError, setOauthError] = useState("");
   const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const callbackError = params.get("error");
+    if (callbackError) {
+      setMessage(callbackError);
+    }
+  }, []);
   const google = async () => {
     setOauthError("");
     if (!supabase) { setOauthError("Authentication is not configured. Add the Supabase environment variables first."); return; }

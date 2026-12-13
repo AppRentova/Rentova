@@ -1,1 +1,24 @@
-export default function BookingPage(){return <main className="page-shell"><h1 className="page-title">Complete your booking.</h1><p className="page-lead">A lightweight server-rendered flow. Provider calls remain behind replaceable service interfaces.</p><section className="booking-panel" style={{maxWidth:720,position:"static"}}><h2>Protection</h2><label className="price-line"><span><input type="radio" name="plan" defaultChecked/> Standard</span><strong>Included</strong></label><label className="price-line"><span><input type="radio" name="plan"/> Plus</span><strong>TRY 390</strong></label><h2>Driver verification</h2><p>Identity and driving licence status: Pending</p><button className="button button-lime">Continue to mock payment</button></section></main>}
+import type { Metadata } from "next";
+import { BookingFlow } from "../../components/booking-flow";
+
+export const metadata: Metadata = { title: "Complete booking" };
+
+export default async function BookingPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const params = await searchParams;
+  const vehicleParam = Array.isArray(params.vehicle) ? params.vehicle[0] : params.vehicle;
+
+  return (
+    <main className="page-shell">
+      <h1 className="page-title">Complete your booking.</h1>
+      <p className="page-lead">
+        Review protection options, confirm driver verification and authorize your trip with
+        transparent pricing.
+      </p>
+      <BookingFlow initialVehicleId={vehicleParam} />
+    </main>
+  );
+}
