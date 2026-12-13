@@ -9,3 +9,10 @@ coverage
 !.env.example
 .DS_Store
 *.log
+.agents/
+.impeccable/
+supabase/.temp/
+SKILL.md
+skills-lock.json
+assets/
+getaround-tr-clone-brief/starter-app/public/maplibre/
